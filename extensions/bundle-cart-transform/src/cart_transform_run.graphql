@@ -1,0 +1,37 @@
+query Input {
+  shop {
+    settings: metafield(namespace: "custom", key: "bundle_discount_settings") {
+      jsonValue
+    }
+  }
+
+  cart {
+    lines {
+      id
+      quantity
+
+      bundle_variants: attribute(key: "_bundle_variants") {
+        value
+      }
+
+      title_attr: attribute(key: "_bundle_title") {
+        value
+      }
+
+      image_attr: attribute(key: "_bundle_image") {
+        value
+      }
+
+      custom_discount_attr: attribute(key: "_bundle_custom_discount") {
+        value
+      }
+
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+        }
+      }
+    }
+  }
+}
