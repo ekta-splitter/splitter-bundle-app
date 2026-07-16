@@ -1,48 +1,40 @@
 export function cartTransformRun(input) {
+
   const operations = [];
 
   for (const line of input.cart.lines) {
-    const bundleVariants = line.bundle_variants?.value;
-    if (!bundleVariants) continue;
+
+    const attr = line.attribute;
+
+    if (!attr?.value) continue;
 
     let variantIds = [];
 
     try {
-      variantIds = JSON.parse(bundleVariants);
-    } catch {
+      variantIds = JSON.parse(
+        attr.value.replace(/\\"/g, '"')
+      );
+    } catch(e) {
       continue;
     }
 
-    const discount = parseFloat(
-      line.custom_discount_attr?.value || "0"
-    );
+
+    if (!variantIds.length) continue;
+
+
+    const expandedCartItems = variantIds.map(id => ({
+      merchandiseId: id,
+      quantity: 1
+    }));
+
 
     operations.push({
       lineExpand: {
         cartLineId: line.id,
-
-        expandedCartItems: variantIds.map(id => ({
-          merchandiseId: id,
-          quantity: 1
-        })),
-
-        title: line.title_attr?.value || "Bundle",
-
-        image: line.image_attr?.value
-          ? {
-              url: line.image_attr.value
-            }
-          : undefined,
-
-        ...(discount > 0 && {
-          price: {
-            percentageDecrease: {
-              value: discount
-            }
-          }
-        })
+        expandedCartItems
       }
     });
+
   }
 
   return {

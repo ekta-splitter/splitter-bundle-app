@@ -10,21 +10,9 @@ query Input {
       id
       quantity
 
-      bundle_variants: attribute(key: "_bundle_variants") {
-        value
-      }
-
-      title_attr: attribute(key: "_bundle_title") {
-        value
-      }
-
-      image_attr: attribute(key: "_bundle_image") {
-        value
-      }
-
-      custom_discount_attr: attribute(key: "_bundle_custom_discount") {
-        value
-      }
+ attribute(key: "_bundle_variants") {
+  value
+}
 
       merchandise {
         __typename
