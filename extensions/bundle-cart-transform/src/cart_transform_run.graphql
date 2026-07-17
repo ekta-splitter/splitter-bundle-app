@@ -10,9 +10,13 @@ query Input {
       id
       quantity
 
- attribute(key: "_bundle_variants") {
-  value
-}
+      variants: attribute(key: "_bundle_variants") {
+        value
+      }
+
+      prices: attribute(key: "_bundle_prices") {
+        value
+      }
 
       merchandise {
         __typename

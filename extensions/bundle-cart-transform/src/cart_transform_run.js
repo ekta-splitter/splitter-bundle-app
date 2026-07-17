@@ -4,7 +4,11 @@ export function cartTransformRun(input) {
 
   for (const line of input.cart.lines) {
 
-    const attr = line.attribute;
+    const attr = line.variants;
+    const priceAttr = line.prices;
+
+    console.log("Variants:", attr?.value);
+    console.log("Prices:", priceAttr?.value);
 
     if (!attr?.value) continue;
 
@@ -22,10 +26,26 @@ export function cartTransformRun(input) {
     if (!variantIds.length) continue;
 
 
-    const expandedCartItems = variantIds.map(id => ({
+    let prices = [];
+
+    try {
+      prices = JSON.parse(priceAttr.value);
+    } catch (e) {
+      prices = [];
+    }
+
+    const expandedCartItems = variantIds.map((id, index) => ({
       merchandiseId: id,
-      quantity: 1
-    }));
+      quantity: 1,
+      price: {
+        adjustment: {
+          fixedPricePerUnit: {
+            amount: (Number(prices[index] || 0) / 100).toFixed(2)
+          }
+        }
+      }
+}));
+
 
 
     operations.push({
